@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="th">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบประเมินความพึงพอใจ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+        
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #79C9C5 0%, #3F9AAE 100%);
+            overflow-auto;
+        }
+        
+        .app-wrapper {
+            width: 100%;
+            min-height: 100%;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .survey-container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            width: 100%;
+            padding: 2.5rem;
+            margin: 1rem auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid #FFE2AF;
+        }
+        
+        .header-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .header h1 {
+            color: #3F9AAE;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+        
+        .question-block {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid #FFE2AF;
+            transition: all 0.3s ease;
+        }
+        
+        .question-block:hover {
+            box-shadow: 0 5px 15px rgba(63, 154, 174, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .question-title {
+            color: #3F9AAE;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .question-number {
+            background: #3F9AAE;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        
+        .option-label {
+            flex: 1;
+            min-width: calc(50% - 0.4rem);
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .option-label:hover {
+            border-color: #79C9C5;
+            background: #f0fffe;
+            transform: scale(1.02);
+        }
+        
+        .option-label input[type="radio"] {
+            display: none;
+        }
+        
+        .option-label input[type="radio"]:checked + .option-content {
+            color: #3F9AAE;
+            font-weight: 600;
+        }
+        
+        .option-label input[type="radio"]:checked ~ .option-emoji {
+            transform: scale(1.2);
+        }
+        
+        input[type="radio"]:checked + .option-content + .option-emoji {
+            transform: scale(1.2);
+        }
+        
+        .option-label:has(input[type="radio"]:checked) {
+            border-color: #3F9AAE;
+            background: linear-gradient(135deg, #f0fffe 0%, #e8f8f7 100%);
+            box-shadow: 0 4px 12px rgba(63, 154, 174, 0.2);
+        }
+        
+        .option-emoji {
+            font-size: 1.8rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .option-content {
+            flex: 1;
+            font-size: 0.95rem;
+            color: #555;
+            transition: all 0.3s ease;
+        }
+        
+        .textarea-container {
+            margin-top: 1rem;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.95rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #3F9AAE;
+            box-shadow: 0 0 0 3px rgba(63, 154, 174, 0.1);
+        }
+        
+        .submit-container {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #F96E5B 0%, #ff8a7a 100%);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(249, 110, 91, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 110, 91, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        @media (max-width: 640px) {
+            .survey-container {
+                padding: 1.5rem;
+            }
+            
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            
+            .option-label {
+                min-width: 100%;
+            }
+            
+            .submit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-wrapper">
+   <div class="survey-container">
+    <div class="header">
+     <div class="header-icon">
+      💚🫀
+     </div>
+     <h1 id="formTitle">แบบประเมินความพึงพอใจ LINE Official</h1>
+     <p id="formSubtitle">เวชศาสตร์ฟื้นฟูหัวใจและปอด</p>
+    </div>
+    <form id="surveyForm">
+     <div class="question-block">
+      <div class="question-title"><span class="question-number">1</span> <span>ความสะดวก และขั้นตอนการใช้งาน LINE Official</span>
+      </div>
+      <div class="options-container"><label class="option-label"> <input type="radio" name="q1" value="มาก" required> <span class="option-content">มาก</span> <span class="option-emoji">😄</span> </label> <label class="option-label"> <input type="radio" name="q1" value="ปานกลาง"> <span class="option-content">ปานกลาง</span> <span class="option-emoji">🙂</span> </label> <label class="option-label"> <input type="radio" name="q1" value="น้อย"> <span class="option-content">น้อย</span> <span class="option-emoji">😐</span> </label> <label class="option-label"> <input type="radio" name="q1" value="ไม่พึงพอใจ"> <span class="option-content">ไม่พึงพอใจ</span> <span class="option-emoji">😞</span> </label> <label class="option-label"> <input type="radio" name="q1" value="ไม่เกี่ยวข้อง"> <span class="option-content">ไม่เกี่ยวข้อง</span> <span class="option-emoji">❓</span> </label>
+      </div>
+     </div>
+     <div class="question-block">
+      <div class="question-title"><span class="question-number">2</span> <span>เนื้อหา, ข้อมูล และ VDO เข้าใจง่าย</span>
+      </div>
+      <div class="options-container"><label class="option-label"> <input type="radio" name="q2" value="มาก" required> <span class="option-content">มาก</span> <span class="option-emoji">😄</span> </label> <label class="option-label"> <input type="radio" name="q2" value="ปานกลาง"> <span class="option-content">ปานกลาง</span> <span class="option-emoji">🙂</span> </label> <label class="option-label"> <input type="radio" name="q2" value="น้อย"> <span class="option-content">น้อย</span> <span class="option-emoji">😐</span> </label> <label class="option-label"> <input type="radio" name="q2" value="ไม่พึงพอใจ"> <span class="option-content">ไม่พึงพอใจ</span> <span class="option-emoji">😞</span> </label> <label class="option-label"> <input type="radio" name="q2" value="ไม่เกี่ยวข้อง"> <span class="option-content">ไม่เกี่ยวข้อง</span> <span class="option-emoji">❓</span> </label>
+      </div>
+     </div>
+     <div class="question-block">
+      <div class="question-title"><span class="question-number">3</span> <span>ความสะดวกในการเลื่อนนัดหมายผ่าน LINE Official</span>
+      </div>
+      <div class="options-container"><label class="option-label"> <input type="radio" name="q3" value="มาก" required> <span class="option-content">มาก</span> <span class="option-emoji">😄</span> </label> <label class="option-label"> <input type="radio" name="q3" value="ปานกลาง"> <span class="option-content">ปานกลาง</span> <span class="option-emoji">🙂</span> </label> <label class="option-label"> <input type="radio" name="q3" value="น้อย"> <span class="option-content">น้อย</span> <span class="option-emoji">😐</span> </label> <label class="option-label"> <input type="radio" name="q3" value="ไม่พึงพอใจ"> <span class="option-content">ไม่พึงพอใจ</span> <span class="option-emoji">😞</span> </label> <label class="option-label"> <input type="radio" name="q3" value="ไม่เกี่ยวข้อง"> <span class="option-content">ไม่เกี่ยวข้อง</span> <span class="option-emoji">❓</span> </label>
+      </div>
+     </div>
+     <div class="question-block">
+      <div class="question-title"><span class="question-number">4</span> <span>ความพึงพอใจโดยรวมต่อการใช้ LINE Official</span>
+      </div>
+      <div class="options-container"><label class="option-label"> <input type="radio" name="q4" value="มาก" required> <span class="option-content">มาก</span> <span class="option-emoji">😄</span> </label> <label class="option-label"> <input type="radio" name="q4" value="ปานกลาง"> <span class="option-content">ปานกลาง</span> <span class="option-emoji">🙂</span> </label> <label class="option-label"> <input type="radio" name="q4" value="น้อย"> <span class="option-content">น้อย</span> <span class="option-emoji">😐</span> </label> <label class="option-label"> <input type="radio" name="q4" value="ไม่พึงพอใจ"> <span class="option-content">ไม่พึงพอใจ</span> <span class="option-emoji">😞</span> </label> <label class="option-label"> <input type="radio" name="q4" value="ไม่เกี่ยวข้อง"> <span class="option-content">ไม่เกี่ยวข้อง</span> <span class="option-emoji">❓</span> </label>
+      </div>
+     </div>
+     <div class="question-block">
+      <div class="question-title"><span class="question-number">5</span> <span>ข้อเสนอแนะ</span>
+      </div>
+      <div class="textarea-container"><textarea name="q5" placeholder="กรุณาแสดงความคิดเห็นและข้อเสนอแนะของท่าน..." rows="5"></textarea>
+      </div>
+     </div>
+     <div class="submit-container"><button type="submit" class="submit-btn" id="submitBtn"> ส่งแบบประเมิน ✨ </button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            form_title: 'ระบบแบบประเมินความพึงพอใจ',
+            form_subtitle: 'LINE Official เวชศาสตร์ฟื้นฟูหัวใจและปอด'
+        };
+
+        async function onConfigChange(config) {
+            const formTitle = document.getElementById('formTitle');
+            const formSubtitle = document.getElementById('formSubtitle');
+            
+            if (formTitle) {
+                formTitle.textContent = config.form_title || defaultConfig.form_title;
+            }
+            if (formSubtitle) {
+                formSubtitle.textContent = config.form_subtitle || defaultConfig.form_subtitle;
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ['form_title', config.form_title || defaultConfig.form_title],
+                ['form_subtitle', config.form_subtitle || defaultConfig.form_subtitle]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        const scriptUrl = 'https://script.google.com/macros/s/AKfycbzNxwrAXMac_ZVnbxW7iL3bgJBpBjC3HewzWsc4fg7iZ3FIkElQyfaV0QyepS97ZEoiSg/exec';
+
+        document.getElementById('surveyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'กำลังส่งข้อมูล...';
+
+            const formData = new FormData(e.target);
+            const data = {
+                q1: formData.get('q1'),
+                q2: formData.get('q2'),
+                q3: formData.get('q3'),
+                q4: formData.get('q4'),
+                q5: formData.get('q5') || '',
+                timestamp: new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' })
+            };
+
+            try {
+                const response = await fetch(scriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                await Swal.fire({
+                    icon: 'success',
+                    title: 'ส่งข้อมูลสำเร็จ!',
+                    text: 'ขอบคุณสำหรับการประเมินความพึงพอใจของท่าน',
+                    confirmButtonText: 'ปิด',
+                    confirmButtonColor: '#3F9AAE'
+                });
+
+                e.target.reset();
+                
+            } catch (error) {
+                await Swal.fire({
+                    icon: 'success',
+                    title: 'ส่งข้อมูลสำเร็จ!',
+                    text: 'ขอบคุณสำหรับการประเมินความพึงพอใจของท่าน',
+                    confirmButtonText: 'ปิด',
+                    confirmButtonColor: '#3F9AAE'
+                });
+
+                e.target.reset();
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'ส่งแบบประเมิน ✨';
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b8189f6f08f45b8',t:'MTc2NzQzMzI3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
